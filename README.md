@@ -1,16 +1,8 @@
----
-title: VillaTorob — تُرُبِ ویلا
-emoji: 🏡
-colorFrom: red
-colorTo: pink
-sdk: static
-app_file: index.html
-pinned: false
----
-
 # تُرُبِ ویلا (VillaTorob) — موتور جست‌وجو، تطبیق و قیمت واقعی اقامتگاه در ایران
 
 > ساخته‌شده برای چالش **AI Product Engineer ترب** ([jobs.torob.com/ai-product-engineer](https://jobs.torob.com/ai-product-engineer))
+>
+> 🌐 **دموی آنلاین و زنده:** [amirhossein138309-villatorob.static.hf.space](https://amirhossein138309-villatorob.static.hf.space) | 🚀 **صفحه Space:** [huggingface.co/spaces/amirhossein138309/villatorob](https://huggingface.co/spaces/amirhossein138309/villatorob)
 
 ## ۱. مسئله‌ای که پیدا کردیم
 جست‌وجوی ویلا و اقامتگاه در بازار ایران (کردان، رامسر، ماسال، کیش، چالوس، رشت و...) سه درد واقعی و پرهزینه دارد:
