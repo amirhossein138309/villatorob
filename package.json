@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev --port 3000",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/serve-static.mjs",
     "lint": "next lint",
     "crawl": "node scripts/crawl.mjs",
     "index": "tsx scripts/build-index.ts",
