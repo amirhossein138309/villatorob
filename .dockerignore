@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+.vercelignore
+data/raw_listings.json
+*.log
+.env
+.env.local

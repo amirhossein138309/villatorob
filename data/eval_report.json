@@ -1,0 +1,178 @@
+{
+  "runAt": "2026-12-17T14:26:30.763Z",
+  "intentEval": {
+    "totalCases": 16,
+    "passedCases": 16,
+    "accuracyPercent": 100,
+    "avgLatencyMs": 2.63,
+    "cases": [
+      {
+        "query": "ویلای استخر آب‌گرم در کردان برای ۶ نفر پنج‌شنبه زیر ۶ میلیون، جاده‌اش خاکی نباشه",
+        "passed": true,
+        "expectedSummary": "kordan | 6p | weekend",
+        "actualSummary": "مقصد: کردان و اطراف • ویلا • 6 نفر • آخر هفته (پنج‌شنبه و جمعه) • سقف واقعی تا ۶ میلیون • امکانات: استخر آب‌گرم، استخر • حذف جاده خاکی",
+        "failures": []
+      },
+      {
+        "query": "کلبه جنگلی دنج در ماسال برای ۲ نفر وسط هفته تا ۳.۵ میلیون",
+        "passed": true,
+        "expectedSummary": "masal | 2p | weekday",
+        "actualSummary": "مقصد: ماسال و اولسبلنگاه • کلبه • 2 نفر • وسط هفته (شنبه تا چهارشنبه) • سقف واقعی تا ۳.۵ میلیون • امکانات: جنگلی، کلبه چوبی",
+        "failures": []
+      },
+      {
+        "query": "ویلا ساحلی رامسر برای ۸ نفر آخر هفته با بیلیارد و رزرو آنی",
+        "passed": true,
+        "expectedSummary": "ramsar | 8p | weekend",
+        "actualSummary": "مقصد: رامسر • ویلا • 8 نفر • آخر هفته (پنج‌شنبه و جمعه) • امکانات: بیلیارد، ساحلی، رزرو آنی",
+        "failures": []
+      },
+      {
+        "query": "اقامتگاه اقتصادی کیش برای ۴ نفر ایام تعطیلات زیر ۵ تومن",
+        "passed": true,
+        "expectedSummary": "kish | 4p | holiday",
+        "actualSummary": "مقصد: کیش و جنوب • 4 نفر • ایام تعطیلات و پیک • سقف واقعی تا ۵ میلیون",
+        "failures": []
+      },
+      {
+        "query": "ویلای تمیز و مطمئن در چالوس یا متل قو برای پنج نفر جمعه بدون پله",
+        "passed": true,
+        "expectedSummary": "chalus | 5p | weekend",
+        "actualSummary": "مقصد: چالوس و متل‌قو • ویلا • 5 نفر • آخر هفته (پنج‌شنبه و جمعه) • حذف پله زیاد",
+        "failures": []
+      },
+      {
+        "query": "ویلا شمال برای جمع دوستانه با استخر سرپوشیده و جکوزی تا ۱۰ میلیون",
+        "passed": true,
+        "expectedSummary": "ramsar,masal,chalus,rasht,anzali | 6p | -",
+        "actualSummary": "مقصد: شمال کشور • ویلا • 6 نفر • آخر هفته (پنج‌شنبه و جمعه) • سقف واقعی تا ۱۰ میلیون • امکانات: استخر سرپوشیده، استخر، جکوزی",
+        "failures": []
+      },
+      {
+        "query": "بوم گردی دنج در رشت برای سه نفر دوشنبه زیر ۲ و نیم میلیون",
+        "passed": true,
+        "expectedSummary": "rasht | 3p | weekday",
+        "actualSummary": "مقصد: رشت و گیلان • بوم‌گردی • 3 نفر • وسط هفته (شنبه تا چهارشنبه) • سقف واقعی تا ۲.۵ میلیون",
+        "failures": []
+      },
+      {
+        "query": "ویلای استخردار چهارباغ برای ده نفر آخر هفته",
+        "passed": true,
+        "expectedSummary": "kordan | 10p | weekend",
+        "actualSummary": "مقصد: کردان و اطراف • ویلا • 10 نفر • آخر هفته (پنج‌شنبه و جمعه) • امکانات: استخر",
+        "failures": []
+      },
+      {
+        "query": "سوئیت دونفره ارزون در بندر انزلی نزدیک دریا وسط هفته",
+        "passed": true,
+        "expectedSummary": "anzali | 2p | weekday",
+        "actualSummary": "مقصد: بندر انزلی • سوئیت • 2 نفر • وسط هفته (شنبه تا چهارشنبه) • امکانات: ساحلی",
+        "failures": []
+      },
+      {
+        "query": "ویلا اطراف تهران با باربیکیو و استخر آبگرم تا ۸ تومن برای ۷ نفر",
+        "passed": true,
+        "expectedSummary": "kordan,soheyliyeh | 7p | -",
+        "actualSummary": "مقصد: اطراف تهران • ویلا • 7 نفر • آخر هفته (پنج‌شنبه و جمعه) • سقف واقعی تا ۸ میلیون • امکانات: استخر آب‌گرم، استخر، باربیکیو",
+        "failures": []
+      },
+      {
+        "query": "کلبه چوبی ییلاقی اولسبلنگاه برای ۴ نفر جمعه، خیلی تمیز باشه",
+        "passed": true,
+        "expectedSummary": "masal | 4p | weekend",
+        "actualSummary": "مقصد: ماسال و اولسبلنگاه • کلبه • 4 نفر • آخر هفته (پنج‌شنبه و جمعه) • امکانات: کوهستانی، کلبه چوبی",
+        "failures": []
+      },
+      {
+        "query": "ویلای ۳ خوابه در سهیلیه برای ۸ نفر تعطیلات با فوتبال دستی",
+        "passed": true,
+        "expectedSummary": "soheyliyeh | 8p | holiday",
+        "actualSummary": "مقصد: سهیلیه و تهراندشت • ویلا • 8 نفر • ایام تعطیلات و پیک • 3 خوابه • امکانات: فوتبال‌دستی",
+        "failures": []
+      },
+      {
+        "query": "کردان دو خواب",
+        "passed": true,
+        "expectedSummary": "kordan | -p | -",
+        "actualSummary": "مقصد: کردان و اطراف • 4 نفر • آخر هفته (پنج‌شنبه و جمعه) • 2 خوابه",
+        "failures": []
+      },
+      {
+        "query": "کردان حداقل دو خواب",
+        "passed": true,
+        "expectedSummary": "kordan | -p | -",
+        "actualSummary": "مقصد: کردان و اطراف • 4 نفر • آخر هفته (پنج‌شنبه و جمعه) • حداقل 2 خواب",
+        "failures": []
+      },
+      {
+        "query": "کردان بدون استخر",
+        "passed": true,
+        "expectedSummary": "kordan | -p | -",
+        "actualSummary": "مقصد: کردان و اطراف • 4 نفر • آخر هفته (پنج‌شنبه و جمعه) • بدون: استخر",
+        "failures": []
+      },
+      {
+        "query": "کیش آپارتمان با پارکینگ و وای فای بین 3 تا 6 میلیون",
+        "passed": true,
+        "expectedSummary": "kish | -p | -",
+        "actualSummary": "مقصد: کیش و جنوب • آپارتمان مبله • 4 نفر • آخر هفته (پنج‌شنبه و جمعه) • بودجه ۳ میلیون تا ۶ میلیون • امکانات: پارکینگ، وای‌فای",
+        "failures": []
+      }
+    ]
+  },
+  "dedupEval": {
+    "totalPairs": 6,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "cases": [
+      {
+        "label": "همان ویلا در جاباما و جاجیگا (اختلاف عنوان جزئی + فاصله ۸۰ متر)",
+        "expectedMatch": true,
+        "predictedMatch": true,
+        "confidence": 0.89,
+        "passed": true
+      },
+      {
+        "label": "همان کلبه در جاباما و شب (ماسال، ۱۱۰ متر فاصله، ۱ خواب)",
+        "expectedMatch": true,
+        "predictedMatch": true,
+        "confidence": 0.917,
+        "passed": true
+      },
+      {
+        "label": "همان ویلا ساحلی رامسر با ۵۰۰ هزار تومان اختلاف قیمت بین جاباما و شب",
+        "expectedMatch": true,
+        "predictedMatch": true,
+        "confidence": 0.836,
+        "passed": true
+      },
+      {
+        "label": "دو ویلای متفاوت در همان منطقه کردان (فاصله ۴ کیلومتر)",
+        "expectedMatch": false,
+        "predictedMatch": false,
+        "confidence": 0.08,
+        "passed": true
+      },
+      {
+        "label": "نزدیک به هم اما تعداد خواب و قیمت کاملاً متفاوت (سوئیت ۱ خوابه vs ویلای ۴ خوابه)",
+        "expectedMatch": false,
+        "predictedMatch": false,
+        "confidence": 0.555,
+        "passed": true
+      },
+      {
+        "label": "دو آگهی در شهرهای متفاوت (کردان vs کیش)",
+        "expectedMatch": false,
+        "predictedMatch": false,
+        "confidence": 0,
+        "passed": true
+      }
+    ]
+  },
+  "pricingEval": {
+    "totalCases": 13,
+    "passedCases": 13,
+    "accuracyPercent": 100
+  }
+}
