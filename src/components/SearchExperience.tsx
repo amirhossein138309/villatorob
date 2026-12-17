@@ -99,6 +99,7 @@ export function SearchExperience() {
 
   const [favorites, setFavorites] = useState<string[]>([]);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(24);
 
   const [selectedItem, setSelectedItem] = useState<RankedPropertyResult | null>(null);
   const [compareOpen, setCompareOpen] = useState(false);
@@ -131,6 +132,7 @@ export function SearchExperience() {
           instantOnly: opts.instant ?? false,
         });
         setData(json);
+        setVisibleCount(24);
       } catch {
         setSearchError("در دریافت نتایج مشکلی پیش آمد. لطفاً دوباره امتحان کنید.");
       } finally {
@@ -287,6 +289,46 @@ export function SearchExperience() {
     });
   };
 
+  const handleHubTabClick = (slug: string) => {
+    setShowFavoritesOnly(false);
+    const isPresetQuery = QUICK_CHIPS.some((c) => c.query === query);
+    const queryHasHub = (data?.intent.hubSlugs.length || 0) > 0;
+
+    if (slug === "all") {
+      setQuery("");
+      setGuestsOverride(undefined);
+      setMaxBudgetOverride(undefined);
+      setHubOverride("all");
+      runSearch({
+        q: "",
+        dateRange: dateRangeOverride,
+        hubSlug: "all",
+        rankMode: rankModeOverride,
+        platform: platformFilter,
+        instant: instantOnly,
+      });
+      return;
+    }
+
+    if (isPresetQuery || queryHasHub) {
+      setQuery("");
+      setGuestsOverride(undefined);
+      setMaxBudgetOverride(undefined);
+      setHubOverride(slug);
+      runSearch({
+        q: "",
+        dateRange: dateRangeOverride,
+        hubSlug: slug,
+        rankMode: rankModeOverride,
+        platform: platformFilter,
+        instant: instantOnly,
+      });
+      return;
+    }
+
+    triggerFilterUpdate({ hubSlug: slug });
+  };
+
   const shiftToWeekdayDates = () => {
     const wk = getPresetDateRange("budget_weekday");
     const sameNightsRange = analyzeDateRange(
@@ -319,6 +361,10 @@ export function SearchExperience() {
     const favMatches = (data?.results || []).filter((r) => favorites.includes(r.cluster.clusterId));
     return favMatches.length > 0 ? favMatches : (data?.results || []).slice(0, 3);
   })();
+
+  const totalCatalogCount = (data?.facets.hubs || []).reduce((sum, h) => sum + h.count, 0);
+  const displayedResults = visibleResults.slice(0, visibleCount);
+  const remainingCount = Math.max(0, visibleResults.length - displayedResults.length);
 
   const topPick = data?.results[0];
 
@@ -444,15 +490,20 @@ export function SearchExperience() {
             <div className="no-scrollbar flex items-center gap-6 overflow-x-auto pt-3">
               <button
                 type="button"
-                onClick={() => triggerFilterUpdate({ hubSlug: "all" })}
+                onClick={() => handleHubTabClick("all")}
                 className={cn(
-                  "shrink-0 border-b-2 pb-3 text-xs font-bold transition-colors",
+                  "flex shrink-0 items-center gap-1.5 border-b-2 pb-3 text-xs font-bold transition-colors",
                   activeHub === "all"
                     ? "border-torob-ink text-torob-ink dark:border-white dark:text-white"
                     : "border-transparent text-torob-muted hover:border-slate-300 hover:text-torob-ink dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-slate-200"
                 )}
               >
-                همه شهرها
+                <span className="whitespace-nowrap">همه شهرها</span>
+                {totalCatalogCount > 0 && (
+                  <span className="tabular-nums text-[10px] font-medium opacity-65">
+                    ({toPersianDigits(totalCatalogCount)})
+                  </span>
+                )}
               </button>
               {data.facets.hubs.map((h) => {
                 const active = activeHub === h.slug;
@@ -460,7 +511,7 @@ export function SearchExperience() {
                   <button
                     key={h.slug}
                     type="button"
-                    onClick={() => triggerFilterUpdate({ hubSlug: h.slug })}
+                    onClick={() => handleHubTabClick(h.slug)}
                     className={cn(
                       "flex shrink-0 items-center gap-2 border-b-2 pb-3 text-xs font-bold transition-colors",
                       active
@@ -765,21 +816,47 @@ export function SearchExperience() {
               onSelectProperty={(it) => setSelectedItem(it)}
             />
           ) : (
-            <div
-              className={cn(
-                "grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 transition-opacity duration-200",
-                loading ? "opacity-55" : "opacity-100"
+            <div className="space-y-6">
+              <div
+                className={cn(
+                  "grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 transition-opacity duration-200",
+                  loading ? "opacity-55" : "opacity-100"
+                )}
+              >
+                {displayedResults.map((item) => (
+                  <PropertyCard
+                    key={item.cluster.clusterId}
+                    item={item}
+                    isFavorite={favorites.includes(item.cluster.clusterId)}
+                    onToggleFavorite={toggleFavorite}
+                    onSelect={(it) => setSelectedItem(it)}
+                  />
+                ))}
+              </div>
+
+              {remainingCount > 0 && (
+                <div className="flex flex-col items-center justify-center gap-3 pt-2">
+                  <p className="tabular-nums text-xs font-semibold text-torob-muted dark:text-slate-400">
+                    نمایش {toPersianDigits(displayedResults.length)} از {toPersianDigits(visibleResults.length)} اقامتگاه
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((c) => c + 24)}
+                      className="rounded-full bg-torob-ink px-6 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-torob-red active:scale-95 dark:bg-white dark:text-slate-950 dark:hover:bg-torob-red dark:hover:text-white"
+                    >
+                      نمایش {toPersianDigits(Math.min(24, remainingCount))} مورد بعدی
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount(visibleResults.length)}
+                      className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-torob-ink transition-colors hover:border-torob-ink hover:bg-slate-50 active:scale-95 dark:border-slate-700 dark:bg-[#131924] dark:text-slate-200 dark:hover:border-slate-500"
+                    >
+                      نمایش همه ({toPersianDigits(visibleResults.length)})
+                    </button>
+                  </div>
+                </div>
               )}
-            >
-              {visibleResults.map((item) => (
-                <PropertyCard
-                  key={item.cluster.clusterId}
-                  item={item}
-                  isFavorite={favorites.includes(item.cluster.clusterId)}
-                  onToggleFavorite={toggleFavorite}
-                  onSelect={(it) => setSelectedItem(it)}
-                />
-              ))}
             </div>
           )
         ) : (

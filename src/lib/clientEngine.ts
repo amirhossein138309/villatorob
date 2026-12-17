@@ -194,7 +194,7 @@ export async function runClientSearch(body: ClientSearchRequest): Promise<Search
     strictInBudgetCount: ranked.strictInBudgetCount,
     strictMatchCount: ranked.strictMatchCount,
     relaxedConstraintsFa: ranked.relaxedConstraintsFa,
-    results: ranked.results.slice(0, 24),
+    results: ranked.results,
     facets: {
       hubs: HUBS.map((h) => ({
         slug: h.slug,

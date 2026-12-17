@@ -657,7 +657,7 @@ export function rankProperties(opts: RankOptions): {
 
   scored.forEach((item, idx) => {
     item.rank = idx + 1;
-    if (idx < 24) {
+    {
       const ownPlatforms = new Set(item.cluster.offers.map((o) => o.platform));
       const peers: CrossPlatformComparable[] = [];
       for (const peer of allClustersWithPrice) {
