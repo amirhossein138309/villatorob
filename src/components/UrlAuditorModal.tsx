@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { ShieldCheck, X } from "lucide-react";
 import { UrlAuditorPanel } from "./UrlAuditorPanel";
 import type { DayType } from "@/lib/types";
-import type { LiveAuditResult } from "@/lib/urlAuditor";
+import type { LiveAuditResult } from "@/lib/clientEngine";
 
 interface UrlAuditorModalProps {
   open: boolean;

@@ -25,7 +25,7 @@ import {
   toPersianDigits,
 } from "@/lib/persian";
 import type { DayType } from "@/lib/types";
-import type { LiveAuditResult } from "@/lib/urlAuditor";
+import { runClientUrlAudit, type LiveAuditResult } from "@/lib/clientEngine";
 
 const SAMPLE_LINKS = [
   {
@@ -67,20 +67,11 @@ export function UrlAuditorPanel({
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/audit-url", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: clean, guests: g, dayType: dt }),
-      });
-      const json = await res.json();
-      if (!res.ok) {
-        setError(json.error || "خطا در بررسی لینک");
-        onResultChange(null);
-      } else {
-        onResultChange(json as LiveAuditResult);
-      }
-    } catch {
-      setError("خطا در ارتباط با سرور. لطفاً دوباره امتحان کنید.");
+      const res = await runClientUrlAudit(clean, g, dt);
+      onResultChange(res);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "خطا در بررسی لینک");
+      onResultChange(null);
     } finally {
       setLoading(false);
     }

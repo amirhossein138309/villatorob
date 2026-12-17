@@ -1,10 +1,10 @@
 {
-  "runAt": "2026-12-17T14:26:30.763Z",
+  "runAt": "2026-12-17T15:09:41.077Z",
   "intentEval": {
     "totalCases": 16,
     "passedCases": 16,
     "accuracyPercent": 100,
-    "avgLatencyMs": 2.63,
+    "avgLatencyMs": 3.06,
     "cases": [
       {
         "query": "ویلای استخر آب‌گرم در کردان برای ۶ نفر پنج‌شنبه زیر ۶ میلیون، جاده‌اش خاکی نباشه",

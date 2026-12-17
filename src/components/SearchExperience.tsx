@@ -37,7 +37,7 @@ import type {
   RankMode,
   SearchResponsePayload,
 } from "@/lib/types";
-import type { LiveAuditResult } from "@/lib/urlAuditor";
+import { runClientSearch, type LiveAuditResult } from "@/lib/clientEngine";
 
 const PriceFairnessMap = dynamic(
   () => import("./PriceFairnessMap").then((m) => m.PriceFairnessMap),
@@ -118,24 +118,18 @@ export function SearchExperience() {
       setLoading(true);
       setSearchError(null);
       try {
-        const res = await fetch("/api/search", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            query: opts.q,
-            guests: opts.guests,
-            checkIn: opts.dateRange?.checkIn,
-            checkOut: opts.dateRange?.checkOut,
-            isPeakHoliday: opts.dateRange?.isPeakHoliday,
-            hubSlug: opts.hubSlug,
-            maxBudgetToman: opts.maxBudgetToman,
-            rankMode: opts.rankMode,
-            platform: opts.platform ?? "all",
-            instantOnly: opts.instant ?? false,
-          }),
+        const json = await runClientSearch({
+          query: opts.q,
+          guests: opts.guests,
+          checkIn: opts.dateRange?.checkIn,
+          checkOut: opts.dateRange?.checkOut,
+          isPeakHoliday: opts.dateRange?.isPeakHoliday,
+          hubSlug: opts.hubSlug,
+          maxBudgetToman: opts.maxBudgetToman,
+          rankMode: opts.rankMode,
+          platform: opts.platform ?? "all",
+          instantOnly: opts.instant ?? false,
         });
-        if (!res.ok) throw new Error("خطا در دریافت نتایج");
-        const json = (await res.json()) as SearchResponsePayload;
         setData(json);
       } catch {
         setSearchError("در دریافت نتایج مشکلی پیش آمد. لطفاً دوباره امتحان کنید.");

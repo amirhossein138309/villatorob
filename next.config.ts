@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
   outputFileTracingRoot: process.cwd(),
-  outputFileTracingIncludes: {
-    "/api/**/*": ["./data/index.json", "./data/eval_report.json"],
-  },
   images: {
     unoptimized: true,
     remotePatterns: [

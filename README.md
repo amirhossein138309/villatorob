@@ -3,8 +3,8 @@ title: VillaTorob — تُرُبِ ویلا
 emoji: 🏡
 colorFrom: red
 colorTo: pink
-sdk: docker
-app_port: 7860
+sdk: static
+app_file: index.html
 pinned: false
 ---
 
